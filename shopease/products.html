@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase - Products</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container nav-bar">
+            <h1 class="logo">ShopEase</h1>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <div class="search-box">
+        <input type="text" id="search-input" placeholder="Search products...">
+        <button id="search-btn" class="btn">Search</button>
+    </div>
+                <button id="theme-toggle">Dark Mode</button>
+                <span>Wishlist: <span id="wishlist-count">0</span></span> |
+                <span>Cart: <span id="cart-count">0</span></span>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <h2 class="section-title">All Products</h2>
+        
+        <!-- Category Filter Buttons -->
+        <div class="filters">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="electronics">Electronics</button>
+            <button class="filter-btn" data-filter="clothing">Clothing</button>
+            <button class="filter-btn" data-filter="accessories">Accessories</button>
+        </div>
+
+        <div class="product-grid" id="product-list">
+            <!-- 8 Product Cards -->
+            <div class="card product-item" data-category="clothing">
+                <img src="C:\Users\System1\Desktop\3rd sem\shopease\images\sneakers.jfif" alt="Sneakers">
+                <h4>Casual Sneakers</h4>
+                <p>Comfortable shoes.</p>
+                <p class="price">Rs 4500</p>
+                <button class="btn add-to-cart">Add to Cart</button>
+            </div>
+            <div class="card product-item" data-category="electronics">
+                <img src="images\smartwatch.webp" alt="Watch">
+                <h4>Smart Watch</h4>
+                <p>Track your fitness.</p>
+                <p class="price">Rs 1200</p>
+                <button class="btn add-to-cart">Add to Cart</button>
+                <button class="btn wishlist-btn">Wishlist</button>
+            </div>
+            <div class="card product-item" data-category="accessories">
+                <img src="images\handbag.webp" alt="Handbag">
+                <h4>Stylish Handbag</h4>
+                <p>Premium leather.</p>
+                <p class="price">Rs 600</p>
+                <button class="btn add-to-cart">Add to Cart</button>
+                <button class="btn wishlist-btn">Wishlist</button>
+            </div>
+            <div class="card product-item" data-category="electronics">
+                <img src="images/headphone.webp" alt="Headphones">
+                <h4>Wireless Headphones</h4>
+                <p>Noise cancelling.</p>
+                <p class="price">Rs 999</p>
+                <button class="btn add-to-cart">Add to Cart</button>
+                <button class="btn wishlist-btn">Wishlist</button>
+            </div>
+            <div class="card product-item" data-category="clothing">
+                <img src="images/tshirt.jfif" alt="T-Shirt">
+                <h4>Cotton T-Shirt</h4>
+                <p>100% pure cotton.</p>
+                <p class="price">Rs 500</p>
+                <button class="btn add-to-cart">Add to Cart</button>
+                <button class="btn wishlist-btn">Wishlist</button>
+            </div>
+            <div class="card product-item" data-category="accessories">
+                <img src="images/sunglasses.webp" alt="Sunglasses">
+                <h4>Aviator Sunglasses</h4>
+                <p>UV protection.</p>
+                <p class="price">Rs 350</p>
+                <button class="btn add-to-cart">Add to Cart</button>
+                <button class="btn wishlist-btn">Wishlist</button>
+            </div>
+            <div class="card product-item" data-category="electronics">
+                <img src="images/camera.webp" alt="Camera">
+                <h4>Digital Camera</h4>
+                <p>4K Video recording.</p>
+                <p class="price">Rs 45000</p>
+                <button class="btn add-to-cart">Add to Cart</button>
+                <button class="btn wishlist-btn">Wishlist</button>
+            </div>
+            <div class="card product-item" data-category="clothing">
+                <img src="images/jacket.jfif" alt="Jacket">
+                <h4>Winter Jacket</h4>
+                <p>Keep warm.</p>
+                <p class="price">Rs 1200</p>
+                <button class="btn add-to-cart">Add to Cart</button>
+                <button class="btn wishlist-btn">Wishlist</button>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <p>&copy; 2026 ShopEase. All Rights Reserved.</p>
+        </div>
+    </footer>
+ <!-- Back to Top Button -->
+    <button id="back-to-top" class="btn primary-btn" title="Go to top">↑</button>
+
+    <script src="script.js"></script>
+</body>
+</html>

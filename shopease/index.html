@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase - Home</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container nav-bar">
+            <h1 class="logo">ShopEase</h1>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Products</a></li>
+                    <li><a href="about.html">About Us</a></li>
+                    <li><a href="contact.html">Contact Us</a></li>
+                </ul>
+            </nav>
+            <div class="user-actions">
+                <div class="search-box">
+        <input type="text" id="search-input" placeholder="Search products...">
+        <button id="search-btn" class="btn">Search</button>
+    </div>
+                <button id="theme-toggle">Dark Mode</button>
+                <span>Wishlist: <span id="wishlist-count">0</span></span> |
+                <span>Cart: <span id="cart-count">0</span></span>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero container">
+            <div class="hero-text">
+                <h2>Discover Trendy Products For a Better You</h2>
+                <p>Find the best collections and amazing offers only at ShopEase.</p>
+                <button id="shop-now-btn" class="btn primary-btn">Shop Now</button>
+            </div>
+            <div class="hero-image">
+                <img src="images/logo.png" alt="Shopping Woman">
+            </div>
+        </section>
+
+        <!-- Featured Products -->
+        <section class="featured-products container">
+            <h3 class="section-title">Featured Products</h3>
+            <div class="product-grid">
+                <div class="card">
+                    <img src="images/sneakers.jfif" alt="Sneakers">
+                    <h4>Casual Sneakers</h4>
+                    <p class="price">Rs 4500</p>
+                    <button class="btn add-to-cart">Add to Cart</button>
+                    <button class="btn wishlist-btn">Wishlist</button>
+                </div>
+                <div class="card">
+                    <img src="C:\Users\System1\Desktop\3rd sem\shopease\images\smartwatch.webp" alt="Watch">
+                    <h4>Smart Watch</h4>
+                    <p class="price">Rs 1200</p>
+                    <button class="btn add-to-cart">Add to Cart</button>
+                    <button class="btn wishlist-btn">Wishlist</button>
+                </div>
+                <div class="card">
+                    <img src="C:\Users\System1\Desktop\3rd sem\shopease\images\handbag.webp" alt="Handbag">
+                    <h4>Stylish Handbag</h4>
+                    <p class="price">Rs 600</p>
+                    <button class="btn add-to-cart">Add to Cart</button>
+                    <button class="btn wishlist-btn">Wishlist</button>
+                </div>
+                <div class="card">
+                    <img src="C:\Users\System1\Desktop\3rd sem\shopease\images\headphone.webp" alt="Headphones">
+                    <h4>Wireless Headphones</h4>
+                    <p class="price">Rs 999</p>
+                    <button class="btn add-to-cart">Add to Cart</button>
+                    <button class="btn wishlist-btn">Wishlist</button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container footer-content">
+            <p>&copy; 2026 ShopEase. All Rights Reserved.</p>
+            <div class="social-links">
+                <a href="www.facebook.com">Facebook</a> | <a href="www.x.com">X</a> | <a href="www.instagram.com">Instagram</a>
+            </div>
+        </div>
+    </footer>
+     <!-- Back to Top Button -->
+    <button id="back-to-top" class="btn primary-btn" title="Go to top">↑</button>
+    <script src="script.js"></script>
+</body>
+</html>
