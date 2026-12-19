@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Student Portal</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="dashboard-navbar">
+<img src="https://gcetj.ac.in/logo.jpg" alt="College Logo" class="logo-img">
+        <div>GCET Jammu Student Portal</div>
+        <div>
+            <span id="navName"></span>
+            <button id="darkBtn" class="dark-btn">Dark Mode</button>
+            <button id="logoutBtn" class="logout-btn">Logout</button>
+        </div>
+    </div>
+
+    <div class="dashboard-layout">
+        <div class="sidebar">
+            <a href="student-portal.html" class="active"> My Details</a>
+            <a href="marks-calculator.html"> Marks Calculator</a>
+            <a href="storage-demo.html"> Storage Demo</a>
+            <a href="index.html"> College Website</a>
+        </div>
+
+        <div class="main-content">
+            <h2 id="welcomeMsg"></h2>
+            <p id="greeting"></p>
+
+            <div class="stats-grid" id="details">
+                <div class="stat-card"><h4>Name</h4><h3 id="studentName"></h3></div>
+                <div class="stat-card"><h4>Roll Number</h4><h3 id="studentRoll"></h3></div>
+                <div class="stat-card"><h4>Branch</h4><h3 id="studentBranch"></h3></div>
+                <div class="stat-card"><h4>Semester</h4><h3 id="studentSemester"></h3></div>
+            </div>
+        </div>
+    </div>
+
+    <button id="topBtn" class="top-btn">&#8593; Top</button>
+    <script src="script.js"></script>
+</body>
+</html>

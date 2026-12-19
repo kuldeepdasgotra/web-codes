@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Gallery - Government College of Engineering and Technology</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav class="navbar">
+<img src="https://gcetj.ac.in/logo.jpg" alt="College Logo" class="logo-img">
+        <div class="logo-text">Government College of Engineering and Technology</div>
+        <button id="menuBtn" class="menu-btn">&#9776;</button>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="faculty.html">Faculty</a></li>
+            <li><a href="students.html">Students</a></li>
+            <li><a href="gallery.html">Photo Gallery</a></li>
+            <li><a href="admission.html">Admission</a></li>
+        </ul>
+        <button id="darkBtn" class="dark-btn">Dark Mode</button>
+    </nav>
+
+    <section class="section">
+        <h2>Photo Gallery</h2>
+        <p>Click on any photo to view it larger.</p>
+        <div class="gallery-container">
+            <div class="gallery-item"><img src="https://gcetj.ac.in/photos/college-building/adm.jpg" alt="Event 1"></div>
+            <div class="gallery-item"><img src="https://gcetj.ac.in/photos/college-building/1.JPG" alt="Event 2"></div>
+            <div class="gallery-item"><img src="https://gcetj.ac.in/photos/college-building/2.JPG" alt="Event 3"></div>
+            <div class="gallery-item"><img src="https://gcetj.ac.in/photos/college-building/6.jpg" alt="Event 4"></div>
+            <div class="gallery-item"><img src="https://gcetj.ac.in/photos/college-building/7.JPG" alt="Event 5"></div>
+            <div class="gallery-item"><img src="https://gcetj.ac.in/photos/college-building/3.JPG" alt="Event 6"></div>
+        </div>
+    </section>
+    <div id="lightbox" class="lightbox">
+        <span class="lightbox-close">&times;</span>
+        <img id="bigImage" src="" alt="Large photo">
+    </div>
+    <button id="topBtn" class="top-btn">&#8593; Top</button>
+    <script src="script.js"></script>
+</body>
+</html>

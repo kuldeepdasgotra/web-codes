@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Storage Demo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="dashboard-navbar">
+<img src="https://gcetj.ac.in/logo.jpg" alt="College Logo" class="logo-img">
+        <div>GCET Jammu Student Portal</div>
+        <div>
+            <span id="navName"></span>
+            <button id="darkBtn" class="dark-btn">Dark Mode</button>
+            <button id="logoutBtn" class="logout-btn">Logout</button>
+        </div>
+    </div>
+
+    <div class="dashboard-layout">
+        <div class="sidebar">
+            <a href="student-portal.html"> My Details</a>
+            <a href="marks-calculator.html"> Marks Calculator</a>
+            <a href="storage-demo.html" class="active"> Storage Demo</a>
+            <a href="index.html"> College Website</a>
+        </div>
+
+        <div class="main-content">
+            <div class="notice-box" id="storage">
+                <h3>sessionStorage vs localStorage</h3>
+                <table class="student-table">
+                    <tr><th></th><th>sessionStorage</th><th>localStorage</th></tr>
+                    <tr><td>Used here for</td><td>Logged-in student details</td><td>Light / Dark mode</td></tr>
+                    <tr><td>Data is removed</td><td>When the tab is closed or on logout</td><td>Never, until it is deleted</td></tr>
+                </table>
+                <br>
+                <button id="storageBtn" class="btn submit-btn">Show Stored Values</button>
+                <div id="storageResult"></div>
+            </div>
+        </div>
+    </div>
+
+    <button id="topBtn" class="top-btn">&#8593; Top</button>
+    <script src="script.js"></script>
+</body>
+</html>

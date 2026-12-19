@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Marks Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="dashboard-navbar">
+<img src="https://gcetj.ac.in/logo.jpg" alt="College Logo" class="logo-img">
+        <div>GCET Jammu Student Portal</div>
+        <div>
+            <span id="navName"></span>
+            <button id="darkBtn" class="dark-btn">Dark Mode</button>
+            <button id="logoutBtn" class="logout-btn">Logout</button>
+        </div>
+    </div>
+
+    <div class="dashboard-layout">
+        <div class="sidebar">
+            <a href="student-portal.html"> My Details</a>
+            <a href="marks-calculator.html" class="active"> Marks Calculator</a>
+            <a href="storage-demo.html"> Storage Demo</a>
+            <a href="index.html"> College Website</a>
+        </div>
+
+        <div class="main-content">
+            <div class="notice-box" id="calculator">
+                <h3>Marks Calculator</h3>
+                <p>Enter marks out of 100 for each subject.</p>
+                <div class="calc-row"><label>Data Structures</label><input type="number" id="marks1" min="0" max="100"></div>
+                <div class="calc-row"><label>Digital Electronics</label><input type="number" id="marks2" min="0" max="100"></div>
+                <div class="calc-row"><label>Discrete Mathematics</label><input type="number" id="marks3" min="0" max="100"></div>
+                <div class="calc-row"><label>Object Oriented Programming</label><input type="number" id="marks4" min="0" max="100"></div>
+                <div class="calc-row"><label>Computer Organization</label><input type="number" id="marks5" min="0" max="100"></div>
+                <p class="error-msg" id="calcError"></p>
+                <button id="calcBtn" class="btn submit-btn">Calculate</button>
+                <button id="clearCalcBtn" class="btn reset-btn">Clear</button>
+                <div id="resultBox" class="result-box"></div>
+            </div>
+        </div>
+    </div>
+
+    <button id="topBtn" class="top-btn">&#8593; Top</button>
+    <script src="script.js"></script>
+</body>
+</html>

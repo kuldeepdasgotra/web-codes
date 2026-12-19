@@ -1,0 +1,5 @@
+# database password file - never upload this to GitHub
+config.php
+
+# VS Code settings
+.vscode/
