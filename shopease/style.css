@@ -1,4 +1,4 @@
-/* --- Variables for Easy Theme Switching --- */
+/* --- 1. Colour variables: dark mode only swaps these values --- */
 :root {
     --bg-color: #ffffff;
     --text-color: #333333;
@@ -7,9 +7,10 @@
     --secondary-bg: #e9ecef;
     --card-bg: #ffffff;
     --border-color: #dddddd;
+    --on-primary: #ffffff;      /* text colour on a blue button */
+    --error-color: #c62828;     /* red for error messages */
 }
 
-/* Dark Mode Variables */
 .dark-mode {
     --bg-color: #121212;
     --text-color: #f1f1f1;
@@ -18,9 +19,11 @@
     --secondary-bg: #2d2d2d;
     --card-bg: #1e1e1e;
     --border-color: #444444;
+    --on-primary: #121212;
+    --error-color: #ff6b6b;
 }
 
-/* --- Basic Reset --- */
+/* --- 2. Basic reset + page layout --- */
 * {
     margin: 0;
     padding: 0;
@@ -42,7 +45,7 @@ body {
     padding: 20px 0;
 }
 
-/* --- Header & Navigation --- */
+/* --- 3. Header & navigation --- */
 header {
     background-color: var(--nav-bg);
     border-bottom: 1px solid var(--border-color);
@@ -75,8 +78,17 @@ header {
     color: var(--primary-color);
 }
 
-/* Buttons */
-.btn {
+.user-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* --- 4. Buttons (the Dark Mode button shares the .btn look) --- */
+.btn,
+#theme-toggle {
     padding: 10px 15px;
     border: none;
     border-radius: 5px;
@@ -91,11 +103,12 @@ header {
     color: white;
 }
 
-.btn:hover {
+.btn:hover,
+#theme-toggle:hover {
     opacity: 0.8;
 }
 
-/* --- Hero Section --- */
+/* --- 5. Home page: hero + categories --- */
 .hero {
     display: flex;
     align-items: center;
@@ -116,12 +129,29 @@ header {
     border-radius: 10px;
 }
 
-/* --- Grid Layouts (Products & Categories) --- */
 .section-title {
     text-align: center;
     margin-bottom: 20px;
 }
 
+.category-grid {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.category-card {
+    background-color: var(--primary-color);
+    color: white;
+    padding: 30px;
+    border-radius: 8px;
+    font-weight: bold;
+    text-align: center;
+    flex: 1;
+    cursor: pointer;            /* the boxes are clickable */
+}
+
+/* --- 6. Product cards, search box, filters --- */
 .product-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -154,126 +184,23 @@ header {
     margin: 10px 0;
 }
 
-.category-grid {
+/* "View Details" + heart buttons that script.js adds under every card */
+.card-extra {
     display: flex;
     justify-content: center;
-    gap: 20px;
-}
-
-.category-card {
-    background-color: var(--primary-color);
-    color: white;
-    padding: 30px;
-    border-radius: 8px;
-    font-weight: bold;
-    text-align: center;
-    flex: 1;
-}
-
-/* --- Filters --- */
-.filters {
-    text-align: center;
-    margin-bottom: 20px;
-}
-
-/* --- About & Contact --- */
-.about-content, .contact-wrapper {
-    display: flex;
-    gap: 40px;
-    margin-top: 20px;
-}
-
-.form {
-    display: flex;
-    flex-direction: column;
-    flex: 2;
-}
-
-.form label {
+    gap: 8px;
     margin-top: 10px;
 }
 
-.form input, .form textarea {
-    padding: 10px;
-    margin-top: 5px;
-    border: 1px solid var(--border-color);
-    border-radius: 5px;
-    background-color: var(--bg-color);
-    color: var(--text-color);
+.wishlist-btn {
+    font-size: 1.2em;
+    line-height: 1;
 }
 
-.contact-info {
-    flex: 1;
-    background-color: var(--secondary-bg);
-    padding: 20px;
-    border-radius: 8px;
+.wishlist-btn.active {
+    color: #e63946;             /* red filled heart */
 }
 
-/* --- Footer --- */
-footer {
-    background-color: var(--nav-bg);
-    text-align: center;
-    padding: 20px 0;
-    border-top: 1px solid var(--border-color);
-    margin-top: 40px;
-}
-
-/* --- Responsive Media Queries --- */
-@media (max-width: 768px) {
-    .nav-bar {
-        flex-direction: column;
-        gap: 15px;
-    }
-    .hero {
-        flex-direction: column;
-        text-align: center;
-    }
-    .about-content, .contact-wrapper {
-        flex-direction: column;
-    }
-    .category-grid {
-        flex-direction: column;
-    }
-}
-
-
-:root {
-    --on-primary: #ffffff;      /* text colour on a blue button */
-    --error-color: #c62828;     /* red for error messages */
-}
-
-.dark-mode {
-    --on-primary: #121212;
-    --error-color: #ff6b6b;
-}
-
-
-/* ---------- Header buttons (dark mode, cart, wishlist) ---------- */
-.user-actions {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-wrap: wrap;
-    justify-content: center;
-}
-
-/* Make the original Dark Mode button look like the other buttons */
-#theme-toggle {
-    padding: 10px 15px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    background-color: var(--secondary-bg);
-    color: var(--text-color);
-    transition: 0.3s;
-}
-
-#theme-toggle:hover {
-    opacity: 0.8;
-}
-
-
-/* ---- Search box and category buttons ---------- */
 .search-box {
     text-align: center;
     margin-bottom: 15px;
@@ -288,6 +215,11 @@ footer {
     border-radius: 5px;
     background-color: var(--bg-color);
     color: var(--text-color);
+}
+
+.filters {
+    text-align: center;
+    margin-bottom: 20px;
 }
 
 .filter-btn {
@@ -307,38 +239,64 @@ footer {
 }
 
 .no-results {
-    display: none;          
+    display: none;              /* script.js shows it when nothing matches */
     text-align: center;
     padding: 30px 0;
 }
 
-/* Category boxes on the home page can now be clicked */
-.category-card {
-    cursor: pointer;
+/* --- 7. About + Contact pages --- */
+.about-content,
+.contact-wrapper {
+    display: flex;
+    gap: 40px;
+    margin-top: 20px;
 }
 
-
-/* ---------- Buttons added under every product card ---------- */
-.card-extra {
+.form {
     display: flex;
-    justify-content: center;
-    gap: 8px;
+    flex-direction: column;
+    flex: 2;
+}
+
+.form label {
     margin-top: 10px;
 }
 
-.wishlist-btn {
-    font-size: 1.2em;
-    line-height: 1;
+.form input,
+.form textarea {
+    padding: 10px;
+    margin-top: 5px;
+    border: 1px solid var(--border-color);
+    border-radius: 5px;
+    background-color: var(--bg-color);
+    color: var(--text-color);
 }
 
-.wishlist-btn.active {
-    color: #e63946;         /* red filled heart */
+.error-text {
+    min-height: 1.2em;
+    color: var(--error-color);
+    font-size: 0.85em;
 }
 
+.contact-info {
+    flex: 1;
+    background-color: var(--secondary-bg);
+    padding: 20px;
+    border-radius: 8px;
+}
 
-/* ---------- Popups (cart, wishlist, product details) ---------- */
+/* --- 8. Footer --- */
+footer {
+    background-color: var(--nav-bg);
+    text-align: center;
+    padding: 20px 0;
+    border-top: 1px solid var(--border-color);
+    margin-top: 40px;
+}
+
+/* --- 9. Popups: cart, wishlist, product details --- */
 .modal {
-    display: none;          
+    display: none;             
     position: fixed;
     top: 0;
     left: 0;
@@ -384,8 +342,6 @@ footer {
     cursor: pointer;
 }
 
-
-/* ---------- Cart and wishlist rows ---------- */
 .cart-row {
     display: flex;
     align-items: center;
@@ -453,8 +409,6 @@ footer {
     text-align: center;
 }
 
-
-/* ----------  Product details popup ---------- */
 .details-content {
     max-width: 420px;
     text-align: center;
@@ -472,18 +426,9 @@ footer {
     margin-bottom: 8px;
 }
 
-
-/* ----------  Contact form error messages ---------- */
-.error-text {
-    min-height: 1.2em;
-    color: var(--error-color);
-    font-size: 0.85em;
-}
-
-
-/* ----------  Back to Top button ---------- */
+/* --- 10. Back to top button --- */
 #back-to-top {
-    display: none;          
+    display: none;            
     position: fixed;
     right: 20px;
     bottom: 20px;
@@ -502,8 +447,7 @@ footer {
     display: block;
 }
 
-
-/* ----------  Image slider on the home page ---------- */
+/* --- 11. Banner slider on the home page --- */
 .slider {
     position: relative;
     padding-top: 0;
@@ -516,7 +460,7 @@ footer {
 }
 
 .slide {
-    display: none;         
+    display: none;            
     height: 100%;
     align-items: center;
     justify-content: space-between;
@@ -535,7 +479,6 @@ footer {
     to   { opacity: 1; }
 }
 
-/* A different colour for each banner */
 .slide-blue   { background: linear-gradient(135deg, #0056b3, #1a73d6); }
 .slide-green  { background: linear-gradient(135deg, #0f5132, #198754); }
 .slide-purple { background: linear-gradient(135deg, #4c1d95, #7c3aed); }
@@ -547,7 +490,7 @@ footer {
 .slide-text h3 {
     font-size: 2em;
     margin-bottom: 10px;
-    text-wrap: balance;     
+    text-wrap: balance;
 }
 
 .slide-text p {
@@ -593,9 +536,34 @@ footer {
 #prev-slide { left: 12px; }
 #next-slide { right: 12px; }
 
+/* Respect people who turn animations off in their device settings */
+@media (prefers-reduced-motion: reduce) {
+    .slide.active {
+        animation: none;
+    }
+}
 
-/* ---------- Small screens (phones) ---------- */
+/* --- 12. Small screens (phones): all responsive rules in one place --- */
 @media (max-width: 768px) {
+    .nav-bar {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .about-content,
+    .contact-wrapper {
+        flex-direction: column;
+    }
+
+    .category-grid {
+        flex-direction: column;
+    }
+
     .slides {
         height: 420px;
     }
@@ -619,12 +587,5 @@ footer {
     .slide img {
         max-width: 100%;
         height: 150px;
-    }
-}
-
-/* Respect people who turn animations off in their device settings */
-@media (prefers-reduced-motion: reduce) {
-    .slide.active {
-        animation: none;
     }
 }

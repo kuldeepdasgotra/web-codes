@@ -1,98 +1,6 @@
-// Dark Mode Toggle
-
-const themeToggle = document.getElementById('theme-toggle');
-
-if (localStorage.getItem('theme') === 'dark') {
-    document.body.classList.add('dark-mode');
-}
-
-if (themeToggle) {
-    themeToggle.addEventListener('click', function() {
-        document.body.classList.toggle('dark-mode');
-        
-        // Save choice to local storage
-        if (document.body.classList.contains('dark-mode')) {
-            localStorage.setItem('theme', 'dark');
-        } else {
-            localStorage.setItem('theme', 'light');
-        }
-    });
-}
-
-// Interactive Shop Now Button
-
-const shopNowBtn = document.getElementById('shop-now-btn');
-if (shopNowBtn) {
-    shopNowBtn.addEventListener('click', function() {
-        window.location.href = 'products.html';
-    });
-}
-
-//  Add to Cart functionality
-
-const cartButtons = document.querySelectorAll('.add-to-cart');
-const cartCountElement = document.getElementById('cart-count');
-let currentCartCount = 0;
-
-cartButtons.forEach(function(button) {
-    button.addEventListener('click', function() {
-        currentCartCount++; // Increase count
-        if (cartCountElement) {
-            cartCountElement.innerText = currentCartCount; // Update the HTML
-        }
-        alert("Item added to cart!");
-    });
-});
-
-const filterButtons = document.querySelectorAll('.filter-btn');
-const productItems = document.querySelectorAll('.product-item');
-
-filterButtons.forEach(function(button) {
-    button.addEventListener('click', function() {
-       
-        const category = button.getAttribute('data-filter');
-
-        
-        productItems.forEach(function(item) {
-            if (category === 'all' || item.getAttribute('data-category') === category) {
-                item.style.display = 'block'; 
-            } else {
-                item.style.display = 'none'; 
-            }
-        });
-    });
-});
-
-//  Contact Form Validation (on Contact Page)
-const contactForm = document.getElementById('contact-form');
-const formMessage = document.getElementById('form-message');
-
-if (contactForm) {
-    contactForm.addEventListener('submit', function(event) {
-        event.preventDefault();
-
-       
-        const name = document.getElementById('name').value.trim();
-        const email = document.getElementById('email').value.trim();
-        const message = document.getElementById('message').value.trim();
-
-
-        if (name === "" || email === "" || message === "") {
-            formMessage.innerText = "Please fill in all required fields (Name, Email, Message).";
-            formMessage.style.color = "red";
-        } else if (!email.includes("@")) {
-            formMessage.innerText = "Please enter a valid email address.";
-            formMessage.style.color = "red";
-        } else {
-            formMessage.innerText = "Thank you! Your message has been sent.";
-            formMessage.style.color = "green";
-            contactForm.reset(); 
-        }
-    });
-}
-// ----------------------------------------------------------------
-//  SAVED DATA (cart + wishlist)
-// ----------------------------------------------------------------
+// ---------------------------------------------------------------------
+//   SAVED DATA
+// ---------------------------------------------------------------------
 function loadList(key) {
     return JSON.parse(localStorage.getItem(key)) || [];
 }
@@ -101,8 +9,8 @@ function saveList(key, list) {
     localStorage.setItem(key, JSON.stringify(list));
 }
 
-let cart = loadList('shopeaseCart');          
-let wishlist = loadList('shopeaseWishlist');  
+let cart = loadList('shopeaseCart');
+let wishlist = loadList('shopeaseWishlist');
 
 
 function findProduct(list, name) {
@@ -113,6 +21,7 @@ function findProduct(list, name) {
     }
     return -1;
 }
+
 
 const productDetails = {
     "Casual Sneakers":     { category: "Clothing",    description: "Comfortable everyday shoes with a soft sole. Great for walking and casual outings." },
@@ -126,9 +35,42 @@ const productDetails = {
 };
 
 
-// ----------------------------------------------------------------
-//  POPUPS AND "BACK TO TOP" BUTTON
-// ----------------------------------------------------------------
+// ---------------------------------------------------------------------
+//   DARK MODE
+// ---------------------------------------------------------------------
+const themeToggle = document.getElementById('theme-toggle');
+
+
+function updateThemeButtonText() {
+    if (document.body.classList.contains('dark-mode')) {
+        themeToggle.innerText = 'Light Mode';
+    } else {
+        themeToggle.innerText = 'Dark Mode';
+    }
+}
+
+
+if (localStorage.getItem('theme') === 'dark') {
+    document.body.classList.add('dark-mode');
+}
+updateThemeButtonText();
+
+themeToggle.addEventListener('click', function() {
+    document.body.classList.toggle('dark-mode');
+
+    if (document.body.classList.contains('dark-mode')) {
+        localStorage.setItem('theme', 'dark');
+    } else {
+        localStorage.setItem('theme', 'light');
+    }
+
+    updateThemeButtonText();
+});
+
+
+// ---------------------------------------------------------------------
+//   POPUPS AND "BACK TO TOP" BUTTON
+// ---------------------------------------------------------------------
 document.body.insertAdjacentHTML('beforeend', `
     <div class="modal" id="cart-modal">
         <div class="modal-content">
@@ -171,6 +113,7 @@ function closeAllModals() {
     });
 }
 
+
 document.querySelectorAll('.modal-close').forEach(function(button) {
     button.addEventListener('click', closeAllModals);
 });
@@ -189,39 +132,48 @@ document.addEventListener('keydown', function(event) {
     }
 });
 
-const openCartBtn = document.getElementById('open-cart-btn');
-if (openCartBtn) {
-    openCartBtn.addEventListener('click', function() {
-        renderCart();
-        openModal('cart-modal');
-    });
-}
 
-const openWishlistBtn = document.getElementById('open-wishlist-btn');
-if (openWishlistBtn) {
-    openWishlistBtn.addEventListener('click', function() {
-        renderWishlist();
-        openModal('wishlist-modal');
-    });
-}
+document.getElementById('open-cart-btn').addEventListener('click', function() {
+    renderCart();
+    openModal('cart-modal');
+});
+
+document.getElementById('open-wishlist-btn').addEventListener('click', function() {
+    renderWishlist();
+    openModal('wishlist-modal');
+});
 
 
-// ----------------------------------------------------------------
-//  BUTTONS ADDED TO EVERY PRODUCT CARD
-// ----------------------------------------------------------------
+const backToTopBtn = document.getElementById('back-to-top');
+
+window.addEventListener('scroll', function() {
+    if (window.scrollY > 300) {
+        backToTopBtn.classList.add('show');
+    } else {
+        backToTopBtn.classList.remove('show');
+    }
+});
+
+backToTopBtn.addEventListener('click', function() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+
+// ---------------------------------------------------------------------
+//   PRODUCT CARDS (Home and Products pages)
+// ---------------------------------------------------------------------
+
+
 function getProductFromCard(card) {
     const name = card.querySelector('h4').innerText;
-    const priceText = card.querySelector('.price').innerText;  
+    const priceText = card.querySelector('.price').innerText;   
     const price = Number(priceText.replace('Rs', '').trim());   
     const image = card.querySelector('img').src;
     return { name: name, price: price, image: image };
 }
 
-document.querySelectorAll('.card').forEach(function(card) {
-    if (!card.querySelector('.add-to-cart')) {
-        return;
-    }
 
+document.querySelectorAll('.card').forEach(function(card) {
     card.insertAdjacentHTML('beforeend', `
         <div class="card-extra">
             <button class="btn details-btn">View Details</button>
@@ -229,9 +181,9 @@ document.querySelectorAll('.card').forEach(function(card) {
         </div>
     `);
 
-   
     card.querySelector('.add-to-cart').addEventListener('click', function() {
         addToCart(getProductFromCard(card));
+        alert('Item added to cart!');
     });
 
     card.querySelector('.details-btn').addEventListener('click', function() {
@@ -244,38 +196,28 @@ document.querySelectorAll('.card').forEach(function(card) {
 });
 
 
-// ----------------------------------------------------------------
-//  CART COUNT (shown in the header on every page)
-// ----------------------------------------------------------------
+// ---------------------------------------------------------------------
+//   CART, WISHLIST AND DETAILS POPUPS
+// ---------------------------------------------------------------------
+
+
 function updateCounts() {
- 
     let totalItems = 0;
     for (let i = 0; i < cart.length; i++) {
         totalItems += cart[i].quantity;
     }
 
-    const cartCountEl = document.getElementById('cart-count');
-    if (cartCountEl) {
-        cartCountEl.innerText = totalItems;
-    }
-
-    const wishlistCountEl = document.getElementById('wishlist-count');
-    if (wishlistCountEl) {
-        wishlistCountEl.innerText = wishlist.length;
-    }
+    document.getElementById('cart-count').innerText = totalItems;
+    document.getElementById('wishlist-count').innerText = wishlist.length;
 }
 
-
-// ----------------------------------------------------------------
-//  CART MANAGEMENT (add, + / -, remove, total price)
-// ----------------------------------------------------------------
+// ----- Cart -----
 function addToCart(product) {
     const position = findProduct(cart, product.name);
 
     if (position === -1) {
         cart.push({ name: product.name, price: product.price, image: product.image, quantity: 1 });
     } else {
-
         cart[position].quantity++;
     }
 
@@ -287,7 +229,7 @@ function changeQuantity(position, change) {
     cart[position].quantity += change;
 
     if (cart[position].quantity < 1) {
-        cart[position].quantity = 1;    
+        cart[position].quantity = 1;
     }
 
     saveList('shopeaseCart', cart);
@@ -296,7 +238,7 @@ function changeQuantity(position, change) {
 }
 
 function removeFromCart(position) {
-    cart.splice(position, 1);         
+    cart.splice(position, 1);
 
     saveList('shopeaseCart', cart);
     updateCounts();
@@ -313,7 +255,7 @@ function renderCart() {
 
     for (let i = 0; i < cart.length; i++) {
         const item = cart[i];
-        total += item.price * item.quantity;     
+        total += item.price * item.quantity;
 
         html += `
             <div class="cart-row">
@@ -336,17 +278,14 @@ function renderCart() {
     document.getElementById('cart-total').innerText = total;
 }
 
-
-// ----------------------------------------------------------------
-//  WISHLIST (add / remove with the heart button)
-// ----------------------------------------------------------------
+// ----- Wishlist -----
 function toggleWishlist(product) {
     const position = findProduct(wishlist, product.name);
 
     if (position === -1) {
-        wishlist.push(product);             
+        wishlist.push(product);
     } else {
-        wishlist.splice(position, 1);       
+        wishlist.splice(position, 1);
     }
 
     saveList('shopeaseWishlist', wishlist);
@@ -354,22 +293,19 @@ function toggleWishlist(product) {
     refreshHearts();
 }
 
+
 function refreshHearts() {
     document.querySelectorAll('.card').forEach(function(card) {
         const heartBtn = card.querySelector('.wishlist-btn');
-        if (!heartBtn) {
-            return;
-        }
-
         const name = card.querySelector('h4').innerText;
 
         if (findProduct(wishlist, name) !== -1) {
-            heartBtn.innerText = '\u2665';                  // filled heart
+            heartBtn.innerText = '\u2665';                  
             heartBtn.classList.add('active');
             heartBtn.title = 'Remove from wishlist';
             heartBtn.setAttribute('aria-label', 'Remove from wishlist');
         } else {
-            heartBtn.innerText = '\u2661';                  // empty heart
+            heartBtn.innerText = '\u2661';                  
             heartBtn.classList.remove('active');
             heartBtn.title = 'Add to wishlist';
             heartBtn.setAttribute('aria-label', 'Add to wishlist');
@@ -390,7 +326,6 @@ function moveToCart(position) {
     addToCart(wishlist[position]);
     removeFromWishlist(position);
 }
-
 
 function renderWishlist() {
     let html = '';
@@ -418,12 +353,8 @@ function renderWishlist() {
     document.getElementById('wishlist-items').innerHTML = html;
 }
 
-
-// ----------------------------------------------------------------
-// PRODUCT DETAILS POPUP
-// ----------------------------------------------------------------
+// ----- Product details popup -----
 function showDetails(product) {
-
     const extra = productDetails[product.name] || {
         category: 'General',
         description: 'No more details are available for this product.'
@@ -440,37 +371,15 @@ function showDetails(product) {
 }
 
 
-// ----------------------------------------------------------------
-// DARK MODE BUTTON TEXT
-// ----------------------------------------------------------------
-const darkToggleBtn = document.getElementById('theme-toggle');
-
-function updateThemeButtonText() {
-    if (!darkToggleBtn) {
-        return;
-    }
-
-    if (document.body.classList.contains('dark-mode')) {
-        darkToggleBtn.innerText = 'Light Mode';
-    } else {
-        darkToggleBtn.innerText = 'Dark Mode';
-    }
-}
-
-if (darkToggleBtn) {
-    updateThemeButtonText();
-    darkToggleBtn.addEventListener('click', updateThemeButtonText);
-}
-
-
-// ----------------------------------------------------------------
-//  PRODUCT SEARCH + CATEGORY FILTER (Products page)
-// ----------------------------------------------------------------
+// ---------------------------------------------------------------------
+//   PRODUCTS PAGE: SEARCH + CATEGORY FILTER
+// ---------------------------------------------------------------------
 const productCards = document.querySelectorAll('.product-item');
 const categoryBtns = document.querySelectorAll('.filter-btn');
 const searchBox = document.getElementById('search-input');
 const noResultsMsg = document.getElementById('no-results');
 let selectedCategory = 'all';
+
 
 function filterProducts() {
     const searchText = searchBox.value.trim().toLowerCase();
@@ -493,6 +402,7 @@ function filterProducts() {
     noResultsMsg.style.display = (visibleCount === 0) ? 'block' : 'none';
 }
 
+
 function highlightCategoryButton() {
     categoryBtns.forEach(function(button) {
         if (button.getAttribute('data-filter') === selectedCategory) {
@@ -503,8 +413,8 @@ function highlightCategoryButton() {
     });
 }
 
-if (searchBox && productCards.length > 0) {
 
+if (searchBox && productCards.length > 0) {
     searchBox.addEventListener('input', filterProducts);
 
     categoryBtns.forEach(function(button) {
@@ -515,7 +425,7 @@ if (searchBox && productCards.length > 0) {
         });
     });
 
- 
+    
     const categoryFromUrl = new URLSearchParams(window.location.search).get('category');
     categoryBtns.forEach(function(button) {
         if (button.getAttribute('data-filter') === categoryFromUrl) {
@@ -527,137 +437,40 @@ if (searchBox && productCards.length > 0) {
     filterProducts();
 }
 
+
+// ---------------------------------------------------------------------
+//   HOME PAGE: SHOP NOW, CATEGORY BOXES, BANNER SLIDER
+// ---------------------------------------------------------------------
+const shopNowBtn = document.getElementById('shop-now-btn');
+if (shopNowBtn) {
+    shopNowBtn.addEventListener('click', function() {
+        window.location.href = 'products.html';
+    });
+}
+
 document.querySelectorAll('.category-card').forEach(function(box) {
     box.addEventListener('click', function() {
         window.location.href = 'products.html?category=' + box.innerText.trim().toLowerCase();
     });
 });
 
-
-// ----------------------------------------------------------------
-// CONTACT FORM VALIDATION
-// ----------------------------------------------------------------
-const contactFormEl = document.getElementById('contact-form');
-const formMsgEl = document.getElementById('form-message');
-const fieldIds = ['name', 'email', 'phone', 'subject', 'message'];
-
-function showError(fieldId, text) {
-    document.getElementById(fieldId + '-error').innerText = text;
-}
-
-function clearErrors() {
-    fieldIds.forEach(function(id) {
-        showError(id, '');
-    });
-}
-
-function formIsValid() {
-    clearErrors();
-    let valid = true;
-
-    const name = document.getElementById('name').value.trim();
-    const email = document.getElementById('email').value.trim();
-    const phone = document.getElementById('phone').value.trim();
-    const subject = document.getElementById('subject').value.trim();
-    const message = document.getElementById('message').value.trim();
-
-
-    const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-
-    const phonePattern = /^[0-9]{10}$/;
-
-    if (name.length < 3) {
-        showError('name', 'Please enter your name (at least 3 characters).');
-        valid = false;
-    }
-
-    if (!emailPattern.test(email)) {
-        showError('email', 'Please enter a valid email address, like name@example.com.');
-        valid = false;
-    }
-
-    if (!phonePattern.test(phone)) {
-        showError('phone', 'Please enter a 10-digit phone number (numbers only).');
-        valid = false;
-    }
-
-    if (subject.length < 3) {
-        showError('subject', 'Please enter a subject (at least 3 characters).');
-        valid = false;
-    }
-
-    if (message.length < 10) {
-        showError('message', 'Please write a message of at least 10 characters.');
-        valid = false;
-    }
-
-    return valid;
-}
-
-if (contactFormEl) {
-    const submitBtn = contactFormEl.querySelector('button[type="submit"]');
-
-    submitBtn.addEventListener('click', function(event) {
-        if (!formIsValid()) {
-            event.preventDefault();     
-            formMsgEl.innerText = 'Please fix the errors shown below.';
-            formMsgEl.style.color = 'red';
-        }
-    });
-
-    fieldIds.forEach(function(id) {
-        document.getElementById(id).addEventListener('input', function() {
-            showError(id, '');
-        });
-    });
-
-    contactFormEl.addEventListener('reset', function() {
-        clearErrors();
-        if (formMsgEl.style.color === 'red') {
-            formMsgEl.innerText = '';
-        }
-    });
-}
-
-
-// ----------------------------------------------------------------
-// BACK TO TOP BUTTON
-// ----------------------------------------------------------------
-const backToTopBtn = document.getElementById('back-to-top');
-
-window.addEventListener('scroll', function() {
-    if (window.scrollY > 300) {
-        backToTopBtn.classList.add('show');
-    } else {
-        backToTopBtn.classList.remove('show');
-    }
-});
-
-backToTopBtn.addEventListener('click', function() {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-});
-
-
-// ----------------------------------------------------------------
-//  IMAGE SLIDER (Home page)
-// ----------------------------------------------------------------
 const slides = document.querySelectorAll('.slide');
 let currentSlide = 0;
 let sliderTimer;
 
 function showSlide(number) {
     if (number >= slides.length) {
-        number = 0;
+        number = 0;                        
     }
     if (number < 0) {
-        number = slides.length - 1;
+        number = slides.length - 1;        
     }
 
     slides[currentSlide].classList.remove('active');
     currentSlide = number;
     slides[currentSlide].classList.add('active');
 }
+
 
 function startAutoSlide() {
     clearInterval(sliderTimer);
@@ -669,7 +482,7 @@ function startAutoSlide() {
 if (slides.length > 0) {
     document.getElementById('next-slide').addEventListener('click', function() {
         showSlide(currentSlide + 1);
-        startAutoSlide();       
+        startAutoSlide();
     });
 
     document.getElementById('prev-slide').addEventListener('click', function() {
@@ -681,8 +494,130 @@ if (slides.length > 0) {
 }
 
 
-// ----------------------------------------------------------------
-// WHEN THE PAGE OPENS: show the saved cart count and hearts
-// ----------------------------------------------------------------
+// ---------------------------------------------------------------------
+//   CONTACT PAGE: VALIDATE, THEN POST TO PHP
+// ---------------------------------------------------------------------
+const contactForm = document.getElementById('contact-form');
+
+if (contactForm) {
+    const formMessage = document.getElementById('form-message');
+    const submitBtn = contactForm.querySelector('button[type="submit"]');
+    const fieldIds = ['name', 'email', 'phone', 'subject', 'message'];
+
+    function getValue(fieldId) {
+        return document.getElementById(fieldId).value.trim();
+    }
+
+    function showError(fieldId, text) {
+        document.getElementById(fieldId + '-error').innerText = text;
+    }
+
+    function clearErrors() {
+        fieldIds.forEach(function(id) {
+            showError(id, '');
+        });
+    }
+
+    function showFormMessage(text, color) {
+        formMessage.innerText = text;
+        formMessage.style.color = color;
+    }
+
+    // Returns true only when every field is correct
+    function formIsValid() {
+        clearErrors();
+        let valid = true;
+
+        const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        const phonePattern = /^[0-9]{10}$/;
+
+        if (getValue('name').length < 3) {
+            showError('name', 'Please enter your name (at least 3 characters).');
+            valid = false;
+        }
+
+        if (!emailPattern.test(getValue('email'))) {
+            showError('email', 'Please enter a valid email address, like name@example.com.');
+            valid = false;
+        }
+
+        if (!phonePattern.test(getValue('phone'))) {
+            showError('phone', 'Please enter a 10-digit phone number (numbers only).');
+            valid = false;
+        }
+
+        if (getValue('subject').length < 3) {
+            showError('subject', 'Please enter a subject (at least 3 characters).');
+            valid = false;
+        }
+
+        if (getValue('message').length < 10) {
+            showError('message', 'Please write a message of at least 10 characters.');
+            valid = false;
+        }
+
+        return valid;
+    }
+
+    // Send the form to PHP and show the reply
+    function sendToPhp() {
+        submitBtn.disabled = true;     
+
+        fetch(contactForm.action, {
+            method: 'POST',
+            body: new FormData(contactForm)
+        })
+            .then(function(response) {
+                return response.json();
+            })
+            .then(function(result) {
+                if (result.success) {
+                    contactForm.reset();
+                    showFormMessage(result.message, 'green');
+                } else {
+                    for (const fieldId in result.errors) {
+                        showError(fieldId, result.errors[fieldId]);
+                    }
+                    showFormMessage(result.message, 'red');
+                }
+            })
+            .catch(function() {
+                showFormMessage('Could not reach the server. Please start Apache and MySQL (XAMPP) and try again.', 'red');
+            })
+            .finally(function() {
+                submitBtn.disabled = false;
+            });
+    }
+
+    contactForm.addEventListener('submit', function(event) {
+        event.preventDefault();         
+
+        if (formIsValid()) {
+            sendToPhp();
+        } else {
+            showFormMessage('Please fix the errors shown below.', 'red');
+        }
+    });
+
+    
+    fieldIds.forEach(function(id) {
+        document.getElementById(id).addEventListener('input', function() {
+            showError(id, '');
+        });
+    });
+
+    
+    contactForm.addEventListener('reset', function() {
+        clearErrors();
+        if (formMessage.style.color === 'red') {
+            formMessage.innerText = '';
+        }
+    });
+}
+
+
+// ---------------------------------------------------------------------
+//  WHEN THE PAGE OPENS: show the saved cart count and hearts
+// ---------------------------------------------------------------------
 updateCounts();
 refreshHearts();
