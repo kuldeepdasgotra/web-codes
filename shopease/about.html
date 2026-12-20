@@ -18,12 +18,18 @@
                     <li><a href="contact.html">Contact Us</a></li>
                 </ul>
             </nav>
-            
+            <!-- NEW: dark mode button, cart and wishlist (same as the Home page) -->
+            <div class="user-actions">
+                <button id="theme-toggle">Dark Mode</button>
+                <span>Cart: <span id="cart-count">0</span></span>
+                <button id="open-cart-btn" class="btn">View Cart</button>
+                <button id="open-wishlist-btn" class="btn">Wishlist (<span id="wishlist-count">0</span>)</button>
+            </div>
         </div>
     </header>
 
     <main class="container about-section">
-        <h2>About ShopEase</h2> 
+        <h2>About ShopEase</h2>
         <div class="about-content">
             <img src="images/poster1.png" alt="Our Team" height="400" width="300">
             <div class="about-text">
@@ -44,9 +50,6 @@
             <p>&copy; 2026 ShopEase. All Rights Reserved.</p>
         </div>
     </footer>
-     <!-- Back to Top Button -->
-    <button id="back-to-top" class="btn primary-btn" title="Go to top">↑</button>
-
     <script src="script.js"></script>
 </body>
 </html>

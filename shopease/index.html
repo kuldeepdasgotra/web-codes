@@ -19,13 +19,11 @@
                 </ul>
             </nav>
             <div class="user-actions">
-                <div class="search-box">
-        <input type="text" id="search-input" placeholder="Search products...">
-        <button id="search-btn" class="btn">Search</button>
-    </div>
                 <button id="theme-toggle">Dark Mode</button>
-                <span>Wishlist: <span id="wishlist-count">0</span></span> |
                 <span>Cart: <span id="cart-count">0</span></span>
+                <!-- NEW: open the cart and wishlist popups -->
+                <button id="open-cart-btn" class="btn">View Cart</button>
+                <button id="open-wishlist-btn" class="btn">Wishlist (<span id="wishlist-count">0</span>)</button>
             </div>
         </div>
     </header>
@@ -43,6 +41,39 @@
             </div>
         </section>
 
+        <!-- NEW: Promotional banner slider -->
+        <section class="slider container">
+            <div class="slides">
+                <div class="slide slide-blue active">
+                    <div class="slide-text">
+                        <h3>Electronics from Rs 999</h3>
+                        <p>Smart watches, headphones and cameras at great prices.</p>
+                        <a href="products.html?category=electronics" class="slide-btn">Shop Electronics</a>
+                    </div>
+                    <img src="images/camera.webp" alt="Digital Camera">
+                </div>
+                <div class="slide slide-green">
+                    <div class="slide-text">
+                        <h3>Clothing from Rs 500</h3>
+                        <p>Jackets, t-shirts and sneakers for every season.</p>
+                        <a href="products.html?category=clothing" class="slide-btn">Shop Clothing</a>
+                    </div>
+                    <img src="images/jacket.jfif" alt="Winter Jacket">
+                </div>
+                <div class="slide slide-purple">
+                    <div class="slide-text">
+                        <h3>Accessories from Rs 350</h3>
+                        <p>Finish your look with sunglasses and handbags.</p>
+                        <a href="products.html?category=accessories" class="slide-btn">Shop Accessories</a>
+                    </div>
+                    <img src="images/sunglasses.webp" alt="Aviator Sunglasses">
+                </div>
+            </div>
+            <button id="prev-slide" class="slider-arrow" aria-label="Previous banner">&#10094;</button>
+            <button id="next-slide" class="slider-arrow" aria-label="Next banner">&#10095;</button>
+        </section>
+
+
         <!-- Featured Products -->
         <section class="featured-products container">
             <h3 class="section-title">Featured Products</h3>
@@ -52,29 +83,35 @@
                     <h4>Casual Sneakers</h4>
                     <p class="price">Rs 4500</p>
                     <button class="btn add-to-cart">Add to Cart</button>
-                    <button class="btn wishlist-btn">Wishlist</button>
                 </div>
                 <div class="card">
-                    <img src="C:\Users\System1\Desktop\3rd sem\shopease\images\smartwatch.webp" alt="Watch">
+                    <img src="images\smartwatch.webp" alt="Watch">
                     <h4>Smart Watch</h4>
                     <p class="price">Rs 1200</p>
                     <button class="btn add-to-cart">Add to Cart</button>
-                    <button class="btn wishlist-btn">Wishlist</button>
                 </div>
                 <div class="card">
-                    <img src="C:\Users\System1\Desktop\3rd sem\shopease\images\handbag.webp" alt="Handbag">
+                    <img src="images\handbag.webp" alt="Handbag">
                     <h4>Stylish Handbag</h4>
                     <p class="price">Rs 600</p>
                     <button class="btn add-to-cart">Add to Cart</button>
-                    <button class="btn wishlist-btn">Wishlist</button>
                 </div>
                 <div class="card">
-                    <img src="C:\Users\System1\Desktop\3rd sem\shopease\images\headphone.webp" alt="Headphones">
+                    <img src="images\headphone.webp" alt="Headphones">
                     <h4>Wireless Headphones</h4>
                     <p class="price">Rs 999</p>
                     <button class="btn add-to-cart">Add to Cart</button>
-                    <button class="btn wishlist-btn">Wishlist</button>
                 </div>
+            </div>
+        </section>
+
+        <!-- Categories -->
+        <section class="categories container">
+            <h3 class="section-title">Shop by Category</h3>
+            <div class="category-grid">
+                <div class="category-card">Electronics</div>
+                <div class="category-card">Clothing</div>
+                <div class="category-card">Accessories</div>
             </div>
         </section>
     </main>
@@ -83,12 +120,11 @@
         <div class="container footer-content">
             <p>&copy; 2026 ShopEase. All Rights Reserved.</p>
             <div class="social-links">
-                <a href="www.facebook.com">Facebook</a> | <a href="www.x.com">X</a> | <a href="www.instagram.com">Instagram</a>
+                <a href="#">Facebook</a> | <a href="#">Twitter</a> | <a href="#">Instagram</a>
             </div>
         </div>
     </footer>
-     <!-- Back to Top Button -->
-    <button id="back-to-top" class="btn primary-btn" title="Go to top">↑</button>
+
     <script src="script.js"></script>
 </body>
 </html>
