@@ -9,6 +9,6 @@
 5. Read / update / delete messages at http://localhost/shopease/php/admin.php
    (password is `ADMIN_PASSWORD` in `php/config.php`).
 {
-   Run php -v in vs code terminal of the folder. Then php -S localhost:8000. Use folder in vs code which has the shop ease folder in it.
+   Run php -v in vs code terminal of the folder. Then php -S localhost:8000. Use folder in vs code which has the shop ease folder in it.(apache and mysql should be running in xampp)
 }
 If your folder or port is different, change the `action="..."` address on the form in `contact.html`.
